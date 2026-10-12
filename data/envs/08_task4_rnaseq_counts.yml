@@ -1,0 +1,11 @@
+name: 08_task4_rnaseq_counts
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # for 08a_task4_rnaseq_counts.sh. The paper counted with Rsubread's featureCounts and names no version. This is the
+  # command-line program of the same package (the version of bioconda's current release)
+  - subread=2.1.1
+  # MultiQC is not in this env: the work directory had 1.9 GB free when it was made (2026-10-10), so the script runs
+  # the multiqc 1.33 of 02_alignment

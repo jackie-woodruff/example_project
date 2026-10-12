@@ -1,0 +1,28 @@
+name: r_analysis
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # one R env for every R step of the tasks, so there is one large R install and not several
+  # versions: what solved together for linux-64 on 2026-10-06 (Bioconductor 3.20, the release for R 4.4)
+  # on a Minerva login node `micromamba create` leaves out the four Bioconductor data packages (GenomeInfoDbData,
+  # GO.db, org.Hs.eg.db, TxDb.Hsapiens.UCSC.hg19.knownGene): each is installed by a script that runs R, R starts
+  # one BLAS thread per core, and the login node's process limit stops it. Run the scripts again with one thread:
+  #   for script in ${CONDA_PREFIX}/bin/.bioconductor-*-post-link.sh; do
+  #       PREFIX=${CONDA_PREFIX} OPENBLAS_NUM_THREADS=1 bash ${script}
+  #   done
+  - r-base=4.4.3                          # the R of the other envs
+  - r-ggplot2=4.0.3                       # plots; the version of the other envs
+  - r-pheatmap=1.0.13
+  - r-ggrepel=0.9.8                       # Task 3: motif names in the volcano plot (in the env already, as a dependency)
+  - bioconductor-txdbmaker=1.2.0          # 00_gene_annotation.R: TxDb from the GENCODE GTF
+  - bioconductor-chipseeker=1.42.0        # Task 2: annotatePeak (the paper used 1.34.1)
+  - bioconductor-genomicranges=1.58.0
+  - bioconductor-rtracklayer=1.66.0
+  # for Tasks 4 and 5; nothing uses them yet
+  - bioconductor-deseq2=1.46.0
+  - bioconductor-apeglm=1.28.0
+  - bioconductor-fgsea=1.32.2
+  - bioconductor-clusterprofiler=4.14.0
+  - bioconductor-org.hs.eg.db=3.20.0

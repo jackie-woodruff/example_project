@@ -1,0 +1,15 @@
+name: 04_peak_calling
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10       # sicer2 1.0.3 and macs3 3.0.4 both have py310 builds
+  - macs3=3.0.4       # narrow peaks + ATAC peaks (paper: macs2 v2.1.0). Not macs2: bioconda's macs2 2.2.9.1 fails to
+                      # load on Minerva (ImportError: undefined symbol __log_finite, missing from Minerva's glibc 2.34)
+  - sicer2=1.0.3      # broad peaks ("SICER 2.0" in the paper, Zang lab); reads BED only, no BAM
+  - bedtools=2.31.1   # BAM -> BED, blacklist removal
+  - samtools=1.21     # same version as 02_alignment; read counts for FRiP
+  # the R of 03_qc_aligned_data, for 04b_cutoff_analysis_plots.R
+  - r-base=4.4.3
+  - r-ggplot2=4.0.3

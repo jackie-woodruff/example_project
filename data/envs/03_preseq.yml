@@ -1,0 +1,9 @@
+name: 03_preseq
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # lc_extrap: library complexity extrapolated to deeper sequencing (03a_qc_aligned_data.sh)
+  # in its own env: preseq 3.1.2 needs zlib < 1.3, which can't be installed next to r-base 4.4.3 in 03_qc_aligned_data
+  - preseq=3.1.2

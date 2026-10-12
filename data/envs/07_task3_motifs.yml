@@ -1,0 +1,10 @@
+name: 07_task3_motifs
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # for 07_task3_motifs.sh
+  - homer=5.1         # motif enrichment: findMotifsGenome.pl (the paper names HOMER and no version). The package
+                      # holds the programs and the motif library, no genome: the script gives it the hg38 FASTA
+  - bedtools=2.31.1   # overlaps with the REST and CTCF peaks (intersect); the version of the other envs

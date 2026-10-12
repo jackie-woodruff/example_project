@@ -1,0 +1,8 @@
+label	homer_motif_file	homer_name	named_in_paper
+REST	rest.motif	REST-NRSF(Zf)/Jurkat-NRSF-ChIP-Seq/Homer	PBAF regions that lose accessibility with BRM014 (Fig. 3F)
+CTCF	ctcf.motif	CTCF(Zf)/CD4+-CTCF-ChIP-Seq(Barski_et_al.)/Homer	PBAF regions that gain accessibility with BRM014 (Fig. 3F)
+SOX10	sox10.motif	Sox10(HMG)/SciaticNerve-Sox3-ChIP-Seq(GSE35132)/Homer	BAF-specific regions that depend on the ATPase (Fig. 3F)
+MITF	mitf.motif	MITF(bHLH)/MastCells-MITF-ChIP-Seq(GSE48085)/Homer	shared and BAF regions (Fig. 3F)
+FOSL2	fosl2.motif	Fosl2(bZIP)/3T3L1-Fosl2-ChIP-Seq(GSE56872)/Homer	shared and BAF regions, as "FOSL2 (AP1)" (Fig. 3F)
+RONIN	ronin.motif	Ronin(THAP)/ES-Thap11-ChIP-Seq(GSE51522)/Homer	PBAF-specific regions of mouse mammary cells, as "RONIN/GFY" (Fig. S3E, F)
+GFY	gfy.motif	GFY(?)/Promoter/Homer	PBAF-specific regions of mouse mammary cells, as "RONIN/GFY" (Fig. S3E, F)

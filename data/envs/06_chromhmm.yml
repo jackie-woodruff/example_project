@@ -1,0 +1,9 @@
+name: 06_chromhmm
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # for 06c_task2_chromatin_states.sh
+  - chromhmm=1.28     # chromatin states: BinarizeBam, LearnModel (bioconda also installs the Java it runs on)
+  - bedtools=2.31.1   # the state at each peak centre (intersect); the version of the other envs

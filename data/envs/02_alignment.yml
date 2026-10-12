@@ -1,0 +1,13 @@
+name: 02_alignment
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bowtie2=2.5.4
+  - samtools=1.21
+  - star=2.7.11b    # RNA-seq; also builds the index (00_download_data.sh)
+  - picard=3.5.0    # duplicate marking for ChIP-seq / ATAC-seq / CUT&RUN (Picard MarkDuplicates)
+  - bedtools=2.31.1 # blacklist complement for the CUT&RUN read filter (00_download_data.sh)
+  - multiqc=1.33
+  - ucsc-gtftogenepred=469 # GTF -> refFlat for Picard CollectRnaSeqMetrics, the RNA-seq QC in 03a (00_download_data.sh)

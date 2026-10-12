@@ -1,0 +1,10 @@
+name: 09_task5_rest_ctcf_pbaf
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # for 09b_task5_rest_ctcf_pbaf.sh: the two programs it takes from 03_qc_aligned_data, which was removed from Minerva
+  # on 2026-10-11 and held much more (R, Picard, MultiQC) than 09b uses. The R scripts run in r_analysis
+  - bedtools=2.31.1   # overlaps (intersect), links (window, closest), windows (slop), GC and CpG counts (nuc)
+  - deeptools=3.5.6   # computeMatrix, plotHeatmap, plotProfile (the version of 03_qc_aligned_data)

@@ -1,0 +1,15 @@
+cell_type	state	label
+NHEM	E1	H3K9me3
+NHEM	E2	Low signal
+NHEM	E3	H3K27me3
+NHEM	E4	Inactive Prom
+NHEM	E5	Active Prom
+NHEM	E6	Strong Enh
+NHEM	E7	Weak Enh
+4L_melanoma	E1	H3K27me3
+4L_melanoma	E2	Low signal
+4L_melanoma	E3	H3K9me3
+4L_melanoma	E4	Weak Enh
+4L_melanoma	E5	Strong Enh
+4L_melanoma	E6	Active Prom
+4L_melanoma	E7	Inactive Prom

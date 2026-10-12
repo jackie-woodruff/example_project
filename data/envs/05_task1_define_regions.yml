@@ -1,0 +1,16 @@
+name: 05_task1_define_regions
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # the first five are the versions in 04_peak_calling, so the depth-matched ARID2 peaks are called by the same tools
+  # as step 04's peaks
+  - python=3.10
+  - macs3=3.0.4       # peaks of ARID2 downsampled to SS18's depth
+  - numpy=1.26.4      # macs3 runs on numpy; without the pin the solver picks numpy 2
+  - bedtools=2.31.1   # overlaps (intersect), summit windows (slop), background windows (shuffle)
+  - samtools=1.21     # read counts (view -c, bedcov -c), downsampling (view --subsample)
+  # the R of 03_qc_aligned_data, for 05_task1_define_regions.R
+  - r-base=4.4.3
+  - r-ggplot2=4.0.3

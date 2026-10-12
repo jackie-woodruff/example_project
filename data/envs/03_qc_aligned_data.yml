@@ -1,0 +1,16 @@
+name: 03_qc_aligned_data
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - samtools=1.21
+  - bedtools=2.31.1
+  - picard=3.5.0                  # CollectInsertSizeMetrics (fragment length); RNA-seq: CollectRnaSeqMetrics
+  - r-base=4.4.3                  # Picard draws its histogram PDF with R; 4.4 is the newest r-spp is built for
+  - r-ggplot2=4.0.3               # 03b_qc_plots.R: library complexity, NSC and fragment length plots
+  - deeptools=3.5.6               # plotFingerprint, bamCoverage, computeMatrix, multiBamSummary
+  - phantompeakqualtools=1.2.2    # run_spp.R: strand cross-correlation (NSC / RSC), as ENCODE
+  - multiqc=1.33
+  - pandas                        # 03b_qc_tables.py, 03b_qc_summary_table.py: build and join the 03b tables
+  - scipy                         # 03b_qc_summary_table.py: find_peaks_cwt, ENCODE's nucleosome peak check (deeptools already installs it)
